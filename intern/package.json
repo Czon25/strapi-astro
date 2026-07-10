@@ -12,8 +12,14 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/node": "^11.0.2",
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.6",
+    "marked": "^18.0.5",
+    "qs": "^6.15.3",
     "tailwindcss": "^4.3.2"
+  },
+  "devDependencies": {
+    "@types/qs": "^6.15.1"
   }
 }

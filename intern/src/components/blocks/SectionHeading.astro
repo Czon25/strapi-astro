@@ -1,0 +1,22 @@
+---
+// src/components/blocks/SectionHeading.astro
+import type { TSectionHeadingBlock } from "../../types/landing";
+
+type Props = TSectionHeadingBlock;
+
+const { subHeading, heading, anchorLink } = Astro.props;
+---
+
+<section
+  id={anchorLink || undefined}
+  class="max-w-3xl mx-auto px-6 py-12 text-center"
+>
+  {subHeading && (
+    <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#5F7A64] mb-3">
+      <span class="w-4 h-px bg-[#B98B3E]" />
+      {subHeading}
+      <span class="w-4 h-px bg-[#B98B3E]" />
+    </p>
+  )}
+  <h2 class="font-serif text-3xl md:text-4xl tracking-tight text-[#171A17]">{heading}</h2>
+</section>

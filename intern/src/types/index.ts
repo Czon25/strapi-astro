@@ -40,7 +40,7 @@ export type TBanner = {
 export type THeader = {
     id: number;
     logo: TLogoLink;
-    navItems: TLink[];
+    navitems: TLink[];
     cta:TLink;
 
 };
@@ -48,7 +48,7 @@ export type TFooter = {
     id: number;
     text: string;
     logo: TLogoLink;
-    navItems: TLink[];
+    navitems: TLink[];
     socialLinks:TSocialLink[];
 
 };

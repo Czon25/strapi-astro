@@ -1,0 +1,30 @@
+---
+// src/components/blocks/PersonCard.astro
+import type { TPersonCardBlock } from "../../types/landing";
+import StrapiImage from "../StrapiImage.astro";
+
+type Props = TPersonCardBlock;
+
+const { text, personName, personJob, image } = Astro.props;
+---
+
+<section class="max-w-4xl mx-auto px-6 py-12">
+  <div class="flex flex-col sm:flex-row items-center gap-8 p-9 rounded-tl-3xl rounded-br-3xl border border-[#E4E1D8] bg-white/60">
+    {
+      image?.url && (
+        <StrapiImage
+          src={image.url}
+          alt={image.alternativeText || personName}
+          width={96}
+          height={96}
+          class="w-24 h-24 rounded-full object-cover flex-shrink-0 ring-2 ring-[#1F4D3D]/10"
+        />
+      )
+    }
+    <div class="text-center sm:text-left">
+      <p class="text-lg font-serif italic text-[#171A17] leading-relaxed mb-4">"{text}"</p>
+      <p class="font-semibold text-[#171A17]">{personName}</p>
+      <p class="text-sm text-[#5F7A64]">{personJob}</p>
+    </div>
+  </div>
+</section>

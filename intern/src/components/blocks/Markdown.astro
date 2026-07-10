@@ -1,0 +1,15 @@
+---
+// src/components/blocks/Markdown.astro
+// Requires the "marked" package: npm install marked
+import { marked } from "marked";
+import type { TMarkdownBlock } from "../../types/landing";
+
+type Props = TMarkdownBlock;
+
+const { content } = Astro.props;
+const html = content ? marked.parse(content) : "";
+---
+
+<section class="max-w-3xl mx-auto px-6 py-12 prose prose-neutral prose-headings:font-serif prose-headings:tracking-tight prose-headings:text-[#171A17] prose-p:text-[#6B6F66] prose-a:text-[#1F4D3D] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#171A17]">
+  <Fragment set:html={html} />
+</section>

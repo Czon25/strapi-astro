@@ -1,12 +1,17 @@
 ---
-import TestComponent from "../components/TestComponent.astro";
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+// src/pages/index.astro
+import Layout from "../layouts/Layout.astro";
+import BlockRenderer from "../components/blocks/BlockRenderer.astro";
+import { getLandingPage } from "../types/loader";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const landingPage = await getLandingPage();
+const blocks = landingPage?.data?.blocks ?? [];
 ---
 
 <Layout>
-	<TestComponent/>
+  {
+    blocks.map((block) => (
+      <BlockRenderer block={block} />
+    ))
+  }
 </Layout>

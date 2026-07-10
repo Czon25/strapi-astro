@@ -1,0 +1,42 @@
+---
+// src/components/blocks/FeaturedArticles.astro
+import type { TFeaturedArticlesBlock } from "../../types/landing";
+import StrapiImage from "../StrapiImage.astro";
+
+
+type Props = TFeaturedArticlesBlock;
+
+const { articles } = Astro.props;
+---
+
+<section class="max-w-7xl mx-auto px-6 py-12">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {
+      articles?.map((article) => (
+        <a
+          href={`/blog/${article.slug}`}
+          class="group block rounded-tl-2xl rounded-br-2xl border border-[#E4E1D8] overflow-hidden bg-white/60 hover:border-[#1F4D3D]/30 hover:shadow-[0_8px_30px_-12px_rgba(23,26,23,0.15)] transition"
+        >
+          {article.featuredImage?.url && (
+            <div class="overflow-hidden">
+              <StrapiImage
+                src={article.featuredImage.url}
+                alt={article.featuredImage.alternativeText || article.title}
+                width={400}
+                height={240}
+                class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          )}
+          <div class="p-6">
+            <h3 class="font-semibold text-[#171A17] mb-2">{article.title}</h3>
+            <p class="text-sm text-[#6B6F66] leading-relaxed mb-4">{article.description}</p>
+            {article.author?.fullName && (
+              <p class="text-xs uppercase tracking-wide text-[#5F7A64]">By {article.author.fullName}</p>
+            )}
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</section>
